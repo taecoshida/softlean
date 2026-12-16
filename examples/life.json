@@ -1,0 +1,195 @@
+{
+  "definitions": {
+    "life.advance": {
+      "params": [
+        "f",
+        "x",
+        "n"
+      ],
+      "body": {
+        "op": "iterate",
+        "args": [
+          {
+            "var": "f"
+          },
+          {
+            "var": "x"
+          },
+          {
+            "var": "n"
+          }
+        ]
+      }
+    }
+  },
+  "claims": {
+    "life.semigroup": {
+      "forall": [
+        [
+          "f",
+          {
+            "op": "product",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "n",
+          {
+            "op": "range",
+            "args": [
+              0,
+              5
+            ]
+          }
+        ],
+        [
+          "m",
+          {
+            "op": "range",
+            "args": [
+              0,
+              5
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "call": "life.advance",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "call": "life.advance",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "var": "n"
+                  }
+                ]
+              },
+              {
+                "var": "m"
+              }
+            ]
+          },
+          {
+            "call": "life.advance",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "x"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "var": "n"
+                  },
+                  {
+                    "var": "m"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "assume": true,
+      "depends": [],
+      "argument": null
+    },
+    "life.stationary": {
+      "forall": [
+        [
+          "f",
+          {
+            "op": "product",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "call": "life.advance",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "x"
+              },
+              1
+            ]
+          },
+          {
+            "var": "x"
+          }
+        ]
+      },
+      "assume": true,
+      "depends": [],
+      "argument": null
+    }
+  }
+}

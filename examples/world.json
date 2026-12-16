@@ -1,0 +1,198 @@
+{
+  "definitions": {
+    "world.reach": {
+      "params": [
+        "S",
+        "R"
+      ],
+      "body": {
+        "op": "closure",
+        "args": [
+          {
+            "var": "S"
+          },
+          {
+            "var": "R"
+          }
+        ]
+      }
+    }
+  },
+  "claims": {
+    "world.monotone": {
+      "forall": [
+        [
+          "R",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                [
+                  [],
+                  0
+                ],
+                [
+                  [
+                    0
+                  ],
+                  1
+                ],
+                [
+                  [
+                    1
+                  ],
+                  2
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  1
+                ]
+              ]
+            ]
+          }
+        ],
+        [
+          "S",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "T",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          {
+            "call": "world.reach",
+            "args": [
+              {
+                "var": "S"
+              },
+              {
+                "var": "R"
+              }
+            ]
+          },
+          {
+            "call": "world.reach",
+            "args": [
+              {
+                "var": "T"
+              },
+              {
+                "var": "R"
+              }
+            ]
+          }
+        ]
+      },
+      "assume": {
+        "op": "subset",
+        "args": [
+          {
+            "var": "S"
+          },
+          {
+            "var": "T"
+          }
+        ]
+      },
+      "depends": [],
+      "argument": "Positive rules preserve inclusion at each fixed-point iteration."
+    },
+    "world.extensive": {
+      "forall": [
+        [
+          "R",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                [
+                  [],
+                  0
+                ],
+                [
+                  [
+                    0
+                  ],
+                  1
+                ],
+                [
+                  [
+                    1
+                  ],
+                  2
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  1
+                ]
+              ]
+            ]
+          }
+        ],
+        [
+          "S",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          {
+            "var": "S"
+          },
+          {
+            "call": "world.reach",
+            "args": [
+              {
+                "var": "S"
+              },
+              {
+                "var": "R"
+              }
+            ]
+          }
+        ]
+      },
+      "assume": true,
+      "depends": [],
+      "argument": null
+    }
+  }
+}

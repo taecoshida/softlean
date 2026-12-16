@@ -1,0 +1,161 @@
+{
+  "claims": {
+    "time.all_parallel_saves": {
+      "forall": [
+        [
+          "a",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "b",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "h",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "le",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "ext.demo.max",
+                "args": [
+                  {
+                    "var": "a"
+                  },
+                  {
+                    "var": "b"
+                  }
+                ]
+              },
+              {
+                "var": "h"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "var": "a"
+              },
+              {
+                "var": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "time.parallel_if_overhead_small": {
+      "forall": [
+        [
+          "a",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "b",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          "h",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "le",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "ext.demo.max",
+                "args": [
+                  {
+                    "var": "a"
+                  },
+                  {
+                    "var": "b"
+                  }
+                ]
+              },
+              {
+                "var": "h"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "var": "a"
+              },
+              {
+                "var": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "le",
+            "args": [
+              {
+                "var": "h"
+              },
+              {
+                "var": "a"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "var": "h"
+              },
+              {
+                "var": "b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

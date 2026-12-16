@@ -1,0 +1,256 @@
+{
+  "definitions": {},
+  "claims": {
+    "bridge.observation_of_reach": {
+      "forall": [
+        [
+          "R",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                [
+                  [],
+                  0
+                ],
+                [
+                  [
+                    0
+                  ],
+                  1
+                ],
+                [
+                  [
+                    1
+                  ],
+                  2
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  1
+                ]
+              ]
+            ]
+          }
+        ],
+        [
+          "S",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "T",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "le",
+        "args": [
+          {
+            "op": "len",
+            "args": [
+              {
+                "call": "world.reach",
+                "args": [
+                  {
+                    "var": "S"
+                  },
+                  {
+                    "var": "R"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "len",
+            "args": [
+              {
+                "call": "world.reach",
+                "args": [
+                  {
+                    "var": "T"
+                  },
+                  {
+                    "var": "R"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "assume": {
+        "op": "subset",
+        "args": [
+          {
+            "var": "S"
+          },
+          {
+            "var": "T"
+          }
+        ]
+      },
+      "depends": [
+        "world.monotone"
+      ],
+      "argument": null
+    },
+    "bridge.observation_after_dynamics": {
+      "forall": [
+        [
+          "f",
+          {
+            "op": "product",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "X",
+          {
+            "op": "product",
+            "args": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "n",
+          {
+            "op": "range",
+            "args": [
+              0,
+              5
+            ]
+          }
+        ],
+        [
+          "m",
+          {
+            "op": "range",
+            "args": [
+              0,
+              5
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "call": "disc.same",
+        "args": [
+          {
+            "var": "X"
+          },
+          {
+            "call": "life.advance",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "call": "life.advance",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "var": "x"
+                  },
+                  {
+                    "var": "n"
+                  }
+                ]
+              },
+              {
+                "var": "m"
+              }
+            ]
+          },
+          {
+            "call": "life.advance",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "x"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "var": "n"
+                  },
+                  {
+                    "var": "m"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "assume": true,
+      "depends": [
+        "life.semigroup",
+        "disc.symmetric"
+      ],
+      "argument": null
+    }
+  }
+}

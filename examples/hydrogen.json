@@ -1,0 +1,114 @@
+{
+  "claims": {
+    "hydrogen.all_cases": {
+      "forall": [
+        [
+          "q",
+          [
+            10,
+            20,
+            30,
+            40
+          ]
+        ],
+        [
+          "fixed",
+          [
+            200,
+            400,
+            600
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "le",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "ext.demo.div",
+                "args": [
+                  {
+                    "var": "fixed"
+                  },
+                  {
+                    "var": "q"
+                  }
+                ]
+              },
+              10
+            ]
+          },
+          30
+        ]
+      }
+    },
+    "hydrogen.threshold": {
+      "forall": [
+        [
+          "q",
+          [
+            10,
+            20,
+            30,
+            40
+          ]
+        ],
+        [
+          "fixed",
+          [
+            200,
+            400,
+            600
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "ext.demo.div",
+                    "args": [
+                      {
+                        "var": "fixed"
+                      },
+                      {
+                        "var": "q"
+                      }
+                    ]
+                  },
+                  10
+                ]
+              },
+              30
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "var": "fixed"
+              },
+              {
+                "op": "ext.demo.mul",
+                "args": [
+                  20,
+                  {
+                    "var": "q"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

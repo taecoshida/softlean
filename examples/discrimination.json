@@ -1,0 +1,183 @@
+{
+  "definitions": {
+    "disc.same": {
+      "params": [
+        "f",
+        "x",
+        "y"
+      ],
+      "body": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "x"
+              }
+            ]
+          },
+          {
+            "op": "get",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "y"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "claims": {
+    "disc.symmetric": {
+      "forall": [
+        [
+          "f",
+          {
+            "op": "product",
+            "args": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "y",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "call": "disc.same",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "x"
+              },
+              {
+                "var": "y"
+              }
+            ]
+          },
+          {
+            "call": "disc.same",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "var": "y"
+              },
+              {
+                "var": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "assume": true,
+      "depends": [],
+      "argument": null
+    },
+    "disc.injective": {
+      "forall": [
+        [
+          "f",
+          {
+            "op": "product",
+            "args": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "y",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "var": "x"
+          },
+          {
+            "var": "y"
+          }
+        ]
+      },
+      "assume": {
+        "call": "disc.same",
+        "args": [
+          {
+            "var": "f"
+          },
+          {
+            "var": "x"
+          },
+          {
+            "var": "y"
+          }
+        ]
+      },
+      "depends": [],
+      "argument": null
+    }
+  }
+}

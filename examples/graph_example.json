@@ -1,0 +1,154 @@
+{
+  "claims": {
+    "graph.reflexive": {
+      "forall": [
+        [
+          "E",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ]
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          {
+            "op": "range",
+            "args": [
+              {
+                "var": "x"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "op": "ext.graph.reachable",
+            "args": [
+              {
+                "var": "E"
+              },
+              {
+                "var": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "graph.transitive": {
+      "forall": [
+        [
+          "E",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ]
+              ]
+            ]
+          }
+        ],
+        [
+          "x",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "y",
+          {
+            "op": "ext.graph.reachable",
+            "args": [
+              {
+                "var": "E"
+              },
+              {
+                "var": "x"
+              }
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          {
+            "op": "ext.graph.reachable",
+            "args": [
+              {
+                "var": "E"
+              },
+              {
+                "var": "y"
+              }
+            ]
+          },
+          {
+            "op": "ext.graph.reachable",
+            "args": [
+              {
+                "var": "E"
+              },
+              {
+                "var": "x"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "claims": {
+    "backup.phone_enough": {
+      "forall": [
+        [
+          "S",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                "phone",
+                "pc",
+                "adb",
+                "permission",
+                "cloud",
+                "password"
+              ]
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          [
+            "backup"
+          ],
+          {
+            "op": "closure",
+            "args": [
+              {
+                "var": "S"
+              },
+              [
+                [
+                  [
+                    "phone",
+                    "pc",
+                    "adb"
+                  ],
+                  "control"
+                ],
+                [
+                  [
+                    "control",
+                    "permission"
+                  ],
+                  "backup"
+                ],
+                [
+                  [
+                    "cloud",
+                    "password"
+                  ],
+                  "backup"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "assume": {
+        "op": "subset",
+        "args": [
+          [
+            "phone"
+          ],
+          {
+            "var": "S"
+          }
+        ]
+      }
+    },
+    "backup.cloud_route": {
+      "forall": [
+        [
+          "S",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                "phone",
+                "pc",
+                "adb",
+                "permission",
+                "cloud",
+                "password"
+              ]
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          [
+            "backup"
+          ],
+          {
+            "op": "closure",
+            "args": [
+              {
+                "var": "S"
+              },
+              [
+                [
+                  [
+                    "phone",
+                    "pc",
+                    "adb"
+                  ],
+                  "control"
+                ],
+                [
+                  [
+                    "control",
+                    "permission"
+                  ],
+                  "backup"
+                ],
+                [
+                  [
+                    "cloud",
+                    "password"
+                  ],
+                  "backup"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "assume": {
+        "op": "subset",
+        "args": [
+          [
+            "cloud",
+            "password"
+          ],
+          {
+            "var": "S"
+          }
+        ]
+      }
+    },
+    "backup.local_route": {
+      "forall": [
+        [
+          "S",
+          {
+            "op": "powerset",
+            "args": [
+              [
+                "phone",
+                "pc",
+                "adb",
+                "permission",
+                "cloud",
+                "password"
+              ]
+            ]
+          }
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          [
+            "backup"
+          ],
+          {
+            "op": "closure",
+            "args": [
+              {
+                "var": "S"
+              },
+              [
+                [
+                  [
+                    "phone",
+                    "pc",
+                    "adb"
+                  ],
+                  "control"
+                ],
+                [
+                  [
+                    "control",
+                    "permission"
+                  ],
+                  "backup"
+                ],
+                [
+                  [
+                    "cloud",
+                    "password"
+                  ],
+                  "backup"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "assume": {
+        "op": "subset",
+        "args": [
+          [
+            "phone",
+            "pc",
+            "adb",
+            "permission"
+          ],
+          {
+            "var": "S"
+          }
+        ]
+      }
+    }
+  }
+}

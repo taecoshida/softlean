@@ -1,0 +1,123 @@
+{
+  "claims": {
+    "rock.color_sufficient": {
+      "forall": [
+        [
+          "x",
+          [
+            [
+              "A",
+              "green",
+              1,
+              "serpentine"
+            ],
+            [
+              "B",
+              "green",
+              0,
+              "other"
+            ],
+            [
+              "C",
+              "gray",
+              0,
+              "other"
+            ]
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              {
+                "var": "x"
+              },
+              3
+            ]
+          },
+          "serpentine"
+        ]
+      },
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              {
+                "var": "x"
+              },
+              1
+            ]
+          },
+          "green"
+        ]
+      }
+    },
+    "rock.test_on_examples": {
+      "forall": [
+        [
+          "x",
+          [
+            [
+              "A",
+              "green",
+              1,
+              "serpentine"
+            ],
+            [
+              "B",
+              "green",
+              0,
+              "other"
+            ],
+            [
+              "C",
+              "gray",
+              0,
+              "other"
+            ]
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "get",
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  2
+                ]
+              },
+              1
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "get",
+                "args": [
+                  {
+                    "var": "x"
+                  },
+                  3
+                ]
+              },
+              "serpentine"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

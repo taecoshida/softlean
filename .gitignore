@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+examples.sl.zip
+demo_results.json
+mymath/
+received/
+revised.sl.zip

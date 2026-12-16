@@ -1,0 +1,3 @@
+# Preserve exact kernel and plugin bytes for hash-bound package compatibility.
+*.py -text
+*.json -text
