@@ -1,0 +1,113 @@
+{
+  "claims": {
+    "circulation.no_single_support": {
+      "forall": [
+        [
+          "s",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "not",
+        "args": [
+          {
+            "op": "subset",
+            "args": [
+              [
+                0,
+                1,
+                2
+              ],
+              {
+                "var": "s"
+              }
+            ]
+          }
+        ]
+      },
+      "argument": "Finite supplied support list only."
+    },
+    "circulation.two_supports_cover": {
+      "forall": [
+        [
+          "dummy",
+          [
+            0
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          [
+            0,
+            1,
+            2
+          ],
+          {
+            "op": "union",
+            "args": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "argument": "Explicit two-support certificate."
+    },
+    "circulation.false_single_control": {
+      "forall": [
+        [
+          "s",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "assert": {
+        "op": "subset",
+        "args": [
+          [
+            0,
+            1,
+            2
+          ],
+          {
+            "var": "s"
+          }
+        ]
+      },
+      "argument": "Deliberately false control."
+    }
+  }
+}
