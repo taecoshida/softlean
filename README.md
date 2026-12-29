@@ -92,6 +92,10 @@ The core uses exact source hashes for package compatibility. Old packages remain
 
 Limitations include absence of general static typing, theorem proving, proof-kernel guarantees, cryptographic sender authentication, sandboxing, comprehensive CPU/memory limits, automatic dependency packaging and merge support. Passing a bounded model does not demonstrate real-world validity. Some set operations retain Python's set semantics. The enumeration stops at the first counterexample. All bundled examples are synthetic demonstrations, not observations.
 
+## Related tools
+
+[Blind Review Kit](https://taecoshida.gumroad.com/l/blind-review-kit?utm_source=github&utm_medium=referral&utm_campaign=blind-review-launch) is a separate paid tool from MDG Market. Record your own assessment offline before reading an AI answer, then compare the two and export a report. SoftLean remains free to use under the MIT license.
+
 ## License and project origin
 
 SoftLean is an AI-assisted research prototype initiated by Tae Coshida. The source and bundled synthetic examples in this repository are released under the [MIT License](LICENSE). Feedback, counterexamples and independent reproducibility reports are welcome.
