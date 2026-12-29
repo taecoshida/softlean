@@ -96,6 +96,8 @@ Limitations include absence of general static typing, theorem proving, proof-ker
 
 [Blind Review Kit](https://taecoshida.gumroad.com/l/blind-review-kit?utm_source=github&utm_medium=referral&utm_campaign=blind-review-launch) is a separate paid tool from MDG Market. Record your own assessment offline before reading an AI answer, then compare the two and export a report. SoftLean remains free to use under the MIT license.
 
+[独立盲検監査キット（日本語版）](https://taecoshida.gumroad.com/l/blind-review-kit-ja?utm_source=github&utm_medium=referral&utm_campaign=blind-review-ja-launch) は、MDG Marketの有料ツールです。AIの回答を見る前に自分の判断を記録し、照合結果を報告書にまとめられます。日本語の解説付き演習を4問収録しています。
+
 ## License and project origin
 
 SoftLean is an AI-assisted research prototype initiated by Tae Coshida. The source and bundled synthetic examples in this repository are released under the [MIT License](LICENSE). Feedback, counterexamples and independent reproducibility reports are welcome.
